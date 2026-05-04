@@ -1,0 +1,468 @@
+/**
+ * Scroll-Triggered Animations CSS
+ * Specific styles for scroll-based animations
+ */
+
+/* Initial page state */
+body {
+  opacity: 1;
+  transition: opacity 0.5s ease-out;
+}
+
+/* ========================================
+   LOAD ANIMATION BASE CLASSES
+   ======================================== */
+
+.load-animate {
+  opacity: 0;
+  animation-fill-mode: forwards;
+}
+
+.load-animate.banner-text {
+  animation: loadFadeInLeft 0.8s ease-out forwards;
+  animation-delay: 0.2s;
+}
+
+.load-animate.banner-img {
+  animation: loadFadeInRight 0.8s ease-out forwards;
+  animation-delay: 0.4s;
+}
+
+.load-animate.h1 {
+  animation: loadFadeInDown 0.8s ease-out forwards;
+  animation-delay: var(--load-delay, 0.2s);
+}
+
+.load-animate.top-bar ul li {
+  animation: loadFadeInUp 0.6s ease-out forwards;
+  animation-delay: var(--load-delay, 0.1s);
+}
+
+.load-animate.social-icon li {
+  animation: loadFadeInRight 0.6s ease-out forwards;
+  animation-delay: var(--load-delay, 0.3s);
+}
+
+/* Keyframes for load animations */
+@keyframes loadFadeInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes loadFadeInRight {
+  from {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes loadFadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes loadFadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ========================================
+   SCROLL ANIMATION BASE CLASSES
+   ======================================== */
+
+.scroll-animate {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.scroll-animate.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Additional scroll animation classes */
+.scroll-fade-in {
+  opacity: 0;
+  transition: opacity 0.8s ease-out;
+}
+
+.scroll-fade-in.in-view {
+  opacity: 1;
+}
+
+.scroll-zoom {
+  opacity: 0;
+  transform: scale(0.95);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.scroll-zoom.in-view {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.scroll-slide {
+  opacity: 0;
+  transform: translateX(-30px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.scroll-slide.in-view {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.scroll-blur {
+  opacity: 0;
+  filter: blur(5px);
+  transition: opacity 0.8s ease-out, filter 0.8s ease-out;
+}
+
+.scroll-blur.in-view {
+  opacity: 1;
+  filter: blur(0);
+}
+
+.scroll-animate-zoom {
+  opacity: 0;
+  transform: scale(0.9);
+  transition: all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.scroll-animate-zoom.in-view {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.scroll-animate-blur {
+  opacity: 0;
+  filter: blur(10px);
+  transition: all 0.8s ease-out;
+}
+
+.scroll-animate-blur.in-view {
+  opacity: 1;
+  filter: blur(0);
+}
+
+.scroll-animate-float {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s ease-out;
+}
+
+.scroll-animate-float.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ========================================
+   SCROLL ANIMATION TYPES
+   ======================================== */
+
+/* Image scroll animations */
+.animate-scroll-image {
+  animation: scrollImageIn 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes scrollImageIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(30px);
+    filter: blur(5px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    filter: blur(0);
+  }
+}
+
+/* Heading scroll animations */
+.animate-scroll-heading {
+  animation: scrollHeadingIn 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes scrollHeadingIn {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+    letter-spacing: 2px;
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    letter-spacing: normal;
+  }
+}
+
+/* Text scroll animations */
+.animate-scroll-text {
+  animation: scrollTextIn 0.6s ease-out forwards;
+}
+
+@keyframes scrollTextIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Card scroll animations */
+.animate-scroll-card {
+  animation: scrollCardIn 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes scrollCardIn {
+  from {
+    opacity: 0;
+    transform: translateY(40px) rotateX(20deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotateX(0);
+  }
+}
+
+/* Button scroll animations */
+.animate-scroll-button {
+  animation: scrollButtonIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes scrollButtonIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* List item scroll animations */
+.animate-scroll-list {
+  animation: scrollListIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  animation-delay: var(--animation-delay, 0s);
+}
+
+@keyframes scrollListIn {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Section scroll animations */
+.animate-scroll-section {
+  animation: scrollSectionIn 0.8s ease-out forwards;
+}
+
+@keyframes scrollSectionIn {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Default scroll animations */
+.animate-scroll-default {
+  animation: scrollDefaultIn 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes scrollDefaultIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ========================================
+   STAGGER ANIMATIONS
+   ======================================== */
+
+.stagger-animated {
+  opacity: 0;
+  animation: staggerIn 0.6s ease-out forwards;
+  animation-delay: var(--stagger-delay, 0s);
+}
+
+@keyframes staggerIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ========================================
+   FADE ON SCROLL
+   ======================================== */
+
+.fade-on-scroll {
+  opacity: 0;
+  transition: opacity 0.8s ease-out;
+}
+
+.fade-on-scroll.fade-in-active {
+  opacity: 1;
+}
+
+/* ========================================
+   PARALLAX ELEMENTS
+   ======================================== */
+
+[data-parallax] {
+  transition: transform 0.2s ease-out;
+  will-change: transform;
+}
+
+/* ========================================
+   SCROLL PROGRESS BAR
+   ======================================== */
+
+#scroll-progress-bar {
+  will-change: width;
+}
+
+/* ========================================
+   TIMING VARIATIONS
+   ======================================== */
+
+/* Fast scroll animations */
+.scroll-animate-fast {
+  animation-duration: 0.4s !important;
+}
+
+/* Slow scroll animations */
+.scroll-animate-slow {
+  animation-duration: 1.2s !important;
+}
+
+/* No animation for specific elements */
+.no-animate {
+  opacity: 1 !important;
+  animation: none !important;
+}
+
+/* ========================================
+   MOBILE OPTIMIZATIONS
+   ======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-scroll-image,
+  .animate-scroll-heading,
+  .animate-scroll-text,
+  .animate-scroll-card,
+  .animate-scroll-button,
+  .animate-scroll-list,
+  .animate-scroll-section,
+  .animate-scroll-default,
+  .stagger-animated,
+  .fade-on-scroll {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Reduce animation intensity on mobile */
+  .animate-scroll-image,
+  .animate-scroll-heading,
+  .animate-scroll-text,
+  .animate-scroll-card,
+  .animate-scroll-button,
+  .animate-scroll-section {
+    animation-duration: 0.5s;
+  }
+
+  .animate-scroll-list {
+    animation-duration: 0.4s;
+  }
+
+  /* Reduce parallax effect on mobile */
+  [data-parallax] {
+    transform: none !important;
+  }
+}
+
+/* Force visibility for scroll animation classes */
+.scroll-animate,
+.scroll-fade-in,
+.scroll-zoom,
+.scroll-slide,
+.scroll-blur,
+.scroll-animate-zoom,
+.scroll-animate-blur,
+.scroll-animate-float,
+.stagger-animated,
+.fade-on-scroll,
+.load-animate {
+  opacity: 1 !important;
+  transform: none !important;
+  filter: none !important;
+  animation: none !important;
+}
+
+/* ========================================
+   SMOOTH SCROLL BEHAVIOR
+   ======================================== */
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* ========================================
+   ANIMATION EASING PRESETS
+   ======================================== */
+
+.ease-linear { animation-timing-function: linear; }
+.ease-ease { animation-timing-function: ease; }
+.ease-ease-in { animation-timing-function: ease-in; }
+.ease-ease-out { animation-timing-function: ease-out; }
+.ease-ease-in-out { animation-timing-function: ease-in-out; }
+.ease-cubic { animation-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+.ease-quad { animation-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94); }
